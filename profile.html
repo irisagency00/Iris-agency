@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IRIS Agency — Company Profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Archivo:wght@400;500;600;700&family=Archivo+Black&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --charcoal:#111217;
+    --ivory:#F5F1E8;
+    --gold:#C8923B;
+    --teal:#123544;
+    --ink:#1b1c22;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Archivo',sans-serif;background:var(--charcoal);color:var(--ivory);}
+  img{display:block;max-width:100%;}
+  .eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600;}
+  h1,h2,h3{font-family:'Archivo Black',sans-serif;text-transform:uppercase;line-height:1.08;}
+  .rule{width:60px;height:2px;background:var(--gold);margin:16px 0;}
+  .bracket{position:relative;}
+  .bracket::before,.bracket::after{content:"";position:absolute;width:18px;height:18px;border:1.5px solid var(--gold);opacity:.8;}
+  .bracket::before{top:-6px;left:-6px;border-right:none;border-bottom:none;}
+  .bracket::after{bottom:-6px;right:-6px;border-left:none;border-top:none;}
+
+  .page{padding:90px 6vw;position:relative;}
+  .page.dark{background:var(--charcoal);color:var(--ivory);}
+  .page.ivory{background:var(--ivory);color:var(--ink);}
+  .page.ivory .eyebrow{color:var(--teal);}
+  .page.teal{background:linear-gradient(160deg,#0c1e27 0%, var(--teal) 100%);color:var(--ivory);}
+  .pagebar{
+    display:flex;justify-content:space-between;font-size:10px;letter-spacing:1.5px;
+    padding:16px 6vw;opacity:.55;text-transform:uppercase;
+  }
+  .page.dark + .pagebar, .page.teal + .pagebar{background:var(--charcoal);color:var(--ivory);}
+  .page.ivory + .pagebar{background:var(--ivory);color:var(--ink);}
+
+  /* COVER */
+  #cover{padding:0;height:100vh;min-height:680px;display:grid;grid-template-columns:38% 62%;}
+  .cover-left{padding:60px 4vw;display:flex;flex-direction:column;justify-content:space-between;}
+  .cover-logo{border:1px dashed rgba(200,146,59,.4);padding:20px 26px;width:fit-content;font-family:'Cormorant Garamond',serif;letter-spacing:6px;font-size:24px;}
+  .cover-logo small{display:block;text-align:center;font-size:10px;letter-spacing:3px;color:var(--gold);margin-top:4px;}
+  .cover-tagline{border:1px dashed rgba(200,146,59,.4);padding:34px 30px;position:relative;}
+  .cover-tagline h1{font-size:clamp(30px,3.6vw,44px);}
+  .cover-tagline h1 span{color:var(--gold);display:block;}
+  .cover-right{background:url('images/crops/cover_moon.jpg') center/cover no-repeat;}
+
+  /* ABOUT */
+  #about{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;}
+  #about .quote{font-size:19px;font-weight:500;margin:20px 0 18px;max-width:520px;}
+  #about p{font-size:13.5px;line-height:1.85;color:#c9c6bc;max-width:520px;margin-top:14px;}
+  #about img{width:100%;object-fit:cover;aspect-ratio:3/4;}
+
+  /* SERVICES OVERVIEW */
+  #services-overview{text-align:center;}
+  #services-overview h2{font-size:clamp(28px,4vw,44px);margin-top:10px;}
+  #services-overview .rule{margin:20px auto;}
+  #services-overview p{max-width:640px;margin:0 auto;font-size:14px;line-height:1.8;color:#5c584e;}
+  .service-icons{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;margin-top:70px;}
+  .service-icon{text-align:center;width:150px;}
+  .service-icon .circle{width:150px;height:150px;border-radius:50%;overflow:hidden;position:relative;}
+  .service-icon .circle img{width:100%;height:100%;object-fit:cover;}
+  .service-icon .label{margin-top:16px;font-size:11.5px;letter-spacing:1.5px;font-weight:600;text-transform:uppercase;}
+
+  /* VIDEOGRAPHY / generic dual-col service page */
+  .svc-gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:50px;}
+  .svc-gallery img{width:100%;height:220px;object-fit:cover;}
+  .svc-head .eyebrow{display:block;}
+  .svc-head h2{font-size:clamp(28px,4vw,40px);margin-top:10px;}
+  .svc-body{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:34px;}
+  .svc-body p{font-size:13.5px;line-height:1.85;color:#c9c6bc;}
+  #eventmgmt .svc-body{grid-template-columns:1fr 2fr;}
+  .pill-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:60px;}
+  .pill{border:1px solid rgba(200,146,59,.5);padding:11px 22px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;}
+
+  /* POST-PRODUCTION */
+  #postprod{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+  #postprod p{font-size:13.5px;line-height:1.85;color:#c9c6bc;margin-top:16px;max-width:480px;}
+  #postprod .imgs img{width:100%;object-fit:cover;margin-bottom:20px;}
+  #postprod .imgs img:first-child{aspect-ratio:16/10;}
+  #postprod .imgs img:last-child{aspect-ratio:16/11;}
+
+  /* PHOTOGRAPHY GRID */
+  #photography .head{display:grid;grid-template-columns:1fr 1.6fr;gap:50px;margin-bottom:40px;}
+  #photography h2{font-size:clamp(26px,3.4vw,36px);}
+  #photography .head p{font-size:13.5px;line-height:1.85;color:#5c584e;margin-top:14px;}
+  .photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  .photo-grid img{width:100%;height:260px;object-fit:cover;}
+
+  /* STUDIO & LOCATION RENTALS */
+  #studioloc .head{display:grid;grid-template-columns:1fr 1.6fr;gap:50px;margin-bottom:40px;}
+  #studioloc h2{font-size:clamp(26px,3.4vw,36px);}
+  #studioloc .head p{font-size:13.5px;line-height:1.85;color:#5c584e;margin-top:14px;}
+  .studio-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .studio-grid .col{display:flex;flex-direction:column;gap:16px;}
+  .studio-grid img{width:100%;height:280px;object-fit:cover;}
+
+  /* DECOR */
+  #decor .head{display:grid;grid-template-columns:1fr 1.6fr;gap:50px;margin-bottom:34px;align-items:start;}
+  #decor h2{font-size:clamp(26px,3.4vw,36px);}
+  #decor .head p{font-size:13.5px;line-height:1.85;color:#5c584e;margin-top:8px;}
+  #decor .hero-img{width:100%;height:400px;object-fit:cover;}
+  .steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:36px;}
+  .steps3 .num{color:var(--gold);font-size:12px;font-weight:700;}
+  .steps3 .name{font-size:18px;font-family:'Archivo Black',sans-serif;text-transform:uppercase;margin-top:6px;padding-bottom:14px;border-bottom:1px solid rgba(17,18,23,.15);}
+
+  /* EVENT MGMT */
+  #eventmgmt img.hero-wide{width:100%;height:380px;object-fit:cover;margin-bottom:44px;}
+  #eventmgmt .svc-body{grid-template-columns:1fr 2fr;}
+  .timeline{display:flex;justify-content:space-between;margin-top:60px;position:relative;}
+  .timeline::before{content:"";position:absolute;top:11px;left:0;right:0;height:1px;background:rgba(200,146,59,.4);}
+  .tstep{text-align:center;position:relative;z-index:1;}
+  .tstep .dot{width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--charcoal);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;}
+  .tstep .label{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;}
+
+  /* EQUIPMENT */
+  #equipment img.hero-wide{width:100%;height:380px;object-fit:cover;margin-bottom:40px;}
+  .equip-cols{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-top:34px;}
+  .equip-cols h4{font-size:13px;text-transform:uppercase;border-bottom:2px solid var(--gold);padding-bottom:10px;margin-bottom:12px;}
+  .equip-cols p{font-size:12.5px;line-height:1.7;color:#5c584e;}
+  #equipment .closer{font-weight:700;font-size:16px;margin-top:50px;}
+
+  /* STUDIO & LOCATIONS FACILITIES */
+  #facilities{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+  #facilities .txt p{font-size:13.5px;line-height:1.85;color:#5c584e;margin-top:16px;max-width:440px;}
+  .fac-imgs{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .fac-imgs img{width:100%;object-fit:cover;}
+  .fac-imgs .tall{grid-row:span 2;height:100%;}
+  .fac-imgs .short{height:260px;}
+
+  /* PROCESS */
+  #process{display:grid;grid-template-columns:1fr 1.4fr;gap:50px;}
+  #process p{font-size:13.5px;line-height:1.85;color:#5c584e;margin-top:14px;}
+  .timeline5{grid-column:1/-1;display:flex;justify-content:space-between;margin-top:80px;position:relative;}
+  .timeline5::before{content:"";position:absolute;top:11px;left:0;right:0;height:1px;background:rgba(17,18,23,.2);}
+  .timeline5 .tstep .dot{background:var(--gold);color:var(--ivory);}
+  .timeline5 .label{color:var(--ink);}
+
+  /* WHY IRIS */
+  #why h2{font-size:clamp(28px,4vw,44px);margin-top:10px;}
+  #why > p{max-width:760px;font-size:13.5px;line-height:1.85;color:#c9c6bc;margin-top:20px;}
+  #why > p + p{margin-top:14px;}
+  .why-pills{display:flex;gap:16px;flex-wrap:wrap;margin-top:46px;}
+  .why-pills .pill{font-family:'Archivo',sans-serif;font-weight:600;}
+  .clients-box{margin-top:60px;border:1px dashed rgba(200,146,59,.35);padding:44px;position:relative;}
+  .clients-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:36px;align-items:center;text-align:center;}
+  .clients-grid span{font-family:'Cormorant Garamond',serif;font-size:17px;color:#cfcbc0;}
+
+  footer{padding:40px 6vw;background:var(--charcoal);text-align:center;font-size:11px;letter-spacing:2px;color:#7a776d;}
+
+  @media (max-width:900px){
+    #cover{grid-template-columns:1fr;height:auto;}
+    .cover-right{height:50vh;}
+    #about,#postprod,#facilities,#process{grid-template-columns:1fr;}
+    .svc-body{grid-template-columns:1fr;}
+    .svc-gallery{grid-template-columns:repeat(2,1fr);}
+    .photo-grid{grid-template-columns:repeat(2,1fr);}
+    .studio-grid{grid-template-columns:1fr;}
+    .equip-cols{grid-template-columns:repeat(2,1fr);}
+    .clients-grid{grid-template-columns:repeat(2,1fr);}
+    #photography .head,#studioloc .head,#decor .head{grid-template-columns:1fr;}
+    .timeline,.timeline5{flex-wrap:wrap;gap:20px;}
+    .timeline::before,.timeline5::before{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 — COVER -->
+<section id="cover">
+  <div class="cover-left">
+    <div class="cover-logo">IRIS<small>AGENCY</small></div>
+    <div class="cover-tagline">
+      <div class="rule"></div>
+      <h1>Your best way to<span>Be seen</span></h1>
+    </div>
+  </div>
+  <div class="cover-right"></div>
+</section>
+
+<!-- PAGE 2 — ABOUT US -->
+<section class="page dark" id="about">
+  <div>
+    <span class="eyebrow">Iris Agency</span>
+    <h2 style="font-size:clamp(30px,4vw,46px);margin-top:10px;">About Us</h2>
+    <div class="rule"></div>
+    <p class="quote">"Iris Agency is built for brands that refuse to look average."</p>
+    <p>We are a full-service visual production and events powerhouse, engineered to deliver images, films, and moments that feel cinematic, precise, and unmistakably premium. From the first idea to the final frame, we unite video, photography, décor manufacturing, and full event management under one roof, so every detail of your world is designed, built, and captured with intent.</p>
+    <p>What makes Iris different is control — over quality, time, and impact. With our own gear, studios, workshops, and event teams, we eliminate production guesswork, cut delays, and keep the vision intact from concept to execution. Whether you are launching a brand, staging a major conference, or documenting a once-in-a-lifetime event, Iris Agency becomes your single, committed partner for bold, cinematic results that don't miss their moment.</p>
+  </div>
+  <img class="bracket" src="images/crops/about_camera.jpg" alt="Director of photography on set">
+</section>
+<div class="pagebar">Iris Agency — Company Profile <span>About Us • 02 / 13</span></div>
+
+<!-- PAGE 3 — OUR SERVICES OVERVIEW -->
+<section class="page ivory" id="services-overview">
+  <span class="eyebrow">Our Services</span>
+  <h2>Integrated services,<br>one visual language</h2>
+  <div class="rule"></div>
+  <p>Iris Agency brings together every piece of the production puzzle — from story and set build to the final export and event stage — so your brand lives in one cohesive cinematic universe. Each service is powerful on its own; together, they deliver a seamless, end-to-end experience.</p>
+  <div class="service-icons">
+    <div class="service-icon"><div class="circle bracket"><img src="images/crops/studio1.jpg" alt="Videography"></div><div class="label">Videography</div></div>
+    <div class="service-icon"><div class="circle bracket"><img src="images/crops/postprod.jpg" alt="Post-production"></div><div class="label">Post-Production</div></div>
+    <div class="service-icon"><div class="circle bracket"><img src="images/crops/event_wide.jpg" alt="Photography"></div><div class="label">Photography</div></div>
+    <div class="service-icon"><div class="circle bracket"><img src="images/crops/photo3.jpg" alt="Studio & Location Rentals"></div><div class="label">Studio &amp; Location Rentals</div></div>
+    <div class="service-icon"><div class="circle bracket"><img src="images/crops/decor_wide.jpg" alt="Décor & Events"></div><div class="label">Décor &amp; Events</div></div>
+  </div>
+</section>
+<div class="pagebar">Iris Agency — Company Profile <span>Our Services • 03 / 13</span></div>
+
+<!-- PAGE 4 — VIDEOGRAPHY -->
+<section class="page dark" id="videography">
+  <div class="svc-gallery">
+    <img class="bracket" src="images/crops/video1.jpg" alt="">
+    <img class="bracket" src="images/crops/video2.jpg" alt="">
+    <img class="bracket" src="images/crops/video3.jpg" alt="">
+    <img class="bracket" src="images/crops/video4.jpg" alt="">
+  </div>
+  <div class="svc-head">
+    <span class="eyebrow">Service 01</span>
+    <h2>Videography</h2>
+    <div class="rule"></div>
+  </div>
+  <div class="svc-body">
+    <p>Every project is treated like a production, not just a shoot. From TV programs and commercials to podcasts, social content, events, and weddings, Iris Agency delivers cinematic videography with the discipline of a film set and the speed of a digital-first team. Our crews work with professional cinema and broadcast cameras, prime and zoom lens kits, full lighting setups, dollies, stabilizers, and grip gear to build frames that feel rich, intentional, and alive.</p>
+    <p>We design each project shot-by-shot — scripting, storyboarding, and directing performances so that every second on screen has purpose. Whether it's a high-voltage commercial, a multi-camera conference, or an emotional wedding, you get consistent visual language across platforms and the confidence that your story is captured with feature-level care.</p>
+  </div>
+  <div class="pill-row">
+    <span class="pill">Programs</span>
+    <span class="pill">Podcasts</span>
+    <span class="pill">Commercials</span>
+    <span class="pill">Events</span>
+    <span class="pill">Weddings</span>
+  </div>
+</section>
+<div class="pagebar">Iris Agency — Company Profile <span>Videography • 04 / 13</span></div>
+
+<!-- PAGE 5 — POST-PRODUCTION -->
+<section class="page dark" id="postprod">
+  <div>
+    <span class="eyebrow">Service 02</span>
+    <h2>Post-Production</h2>
+    <div class="rule"></div>
+    <p>This is where raw footage becomes story. Iris Agency's post-production team shapes images, sound, and rhythm into films that carry your brand's voice and emotional tone with precision. In one integrated pipeline, we handle editing, sound design, color correction and grading, motion graphics, and VFX on calibrated systems built for broadcast and cinema delivery.</p>
+    <p>We craft color that sets mood — clean, sharp corporate looks, bold campaign palettes, or deep, cinematic tones — and combine them with motion graphics and visual effects that make complex ideas instantly clear. The result is content that feels finished and powerful on any screen, from mobile to LED walls, without you chasing multiple vendors to get there.</p>
+  </div>
+  <div class="imgs">
+    <img class="bracket" src="images/crops/postprod.jpg" alt="Edit suite">
+  </div>
+</section>
+<div class="pagebar">Iris Agency — Company Profile <span>Post-Production • 05 / 13</span></div>
+
+<!-- PAGE 6 — PHOTOGRAPHY -->
+<section class="page ivory" id="photography">
+  <div class="head">
+    <h2>Photography</h2>
+    <p>Still images should feel like frames from a film. Iris Agency's photography covers portraits, campaigns, product, food, and lifestyle, all shot with the same lighting discipline and art direction used on our sets. Using professional stills cameras, controlled lighting, modifiers, and styled setups, we build scenes that give every product, plate, and person a clear visual identity. Our cyclorama, controlled backgrounds, and location options let us move from clean e-commerce looks to dramatic, story-driven visuals in a single day. You leave with a curated, high-resolution image library ready for print, menus, billboards, and social — so your brand looks like one continuous, cinematic world wherever it appears.</p>
+  </div>
+  <div class="photo-grid">
+    <img class="bracket" src="images/crops/photo1.jpg" alt="Jewelry campaign">
+    <img src="images/crops/photo2.jpg" alt="Lifestyle portrait">
+    <img class="bracket" src="images/crops/photo3.jpg" alt="Event host">
+    <img src="images/crops/photo4.jpg" alt="Sports lifestyle">
+    <img src="images/crops/photo5.jpg" alt="Food photography">
+    <img class="bracket" src="images/crops/photo6.jpg" alt="Team group photo">
+  </div>
+</section>
+<div class="pagebar">Iris Agency — Company Profile <span>Photography • 06 / 13</span></div>
+
+<!-- PAGE 7 — STUDIO & LOCATION RENTALS -->
+<section class="page ivory" id="studioloc">
+  <div class="head">
+    <h2>Studio &amp;<br>Location Rentals</h2>
+    <p>Walk in and roll camera. Iris Agency studios are plug-and-play environments engineered for speed, control, and repeatable results. With cyclorama walls, green screens, lighting grids, and sound-conscious treatments, you get the look of a built set without the build time — perfect for podcasts, talk shows, interviews, and social content that needs to move fast. When your story demands real-world texture, our location network and production support unlock offices, cafés, rooftops, and large venues that are ready for professional crews. You choose the backdrop; we make sure it works technically, visually, and logistically so you can focus on performance, not permissions and cables.</p>
+  </div>
+  <div class="studio-grid">
+    <div class="col"><img class="bracket" src="images/crops/studio1.jpg" alt="Podcast studio setup"></div>
+    <div class="col"><img class="bracket" src="images/crops/postprod.jpg" alt="Studio setup 2"></div>
+  </div>
+  <div class="pill-row">
+    <span class="pill">No Build Time</span>
+    <span class="pill">Sound-Conscious</span>
+    <span class="pill">Crew Ready</span>
+  </div>
+</section>
+<div class="pagebar">Iris Agency — Company Profile <span>Studio &amp; Location Rentals • 07 / 13</span></div>
+
+<!-- PAGE 8 — DÉCOR & SET CONSTRUCTION -->
+<section class="page ivory" id="decor">
+  <div class="head">
+    <h2>Décor &amp;<br>Set Construction</h2>
+    <p>We don't just rent sets — we build worlds. Iris Agency designs and manufactures décor and sets in-house, so the physical space on stage, on camera, or in your venue is born from the same vision that guides the shoot. From conference stages and exhibition booths to restaurant features, cafés, and immersive event backdrops, our workshop controls every step: concept, structure, finishing, and installation. Our designers think in shots and sightlines, creating shapes, textures, and signage that look powerful both in person and on screen. This integrated approach kills the gap between décor and production, cutting last-minute fixes and guaranteeing that your environment supports the story instead of fighting it.</p>
+  </div>
+  <img class="hero-img bracket" src="images/crops/decor_wide.jpg" alt="Décor and stage construction">
+  <div class="steps3">
+    <div><div class="num">01</div><div class="name">Design</div></div>
+    <div><div class="num">02</div><div class="name">Fabrication</div></div>
+    <div><div class="num">03</div><div class="name">Installation</div></div>
+  </div>
+</section>
+<div class="pagebar">Iris Agency — Company Profile <span>Décor &amp; Set Construction • 08 / 13</span></div>
+
+<!-- PAGE 9 — FULL EVENT MANAGEMENT -->
+<section class="page teal" id="eventmgmt">
+  <img class="hero-wide bracket" src="images/crops/event_wide.jpg" alt="Full event management">
+  <span class="eyebrow">Service 06</span>
+  <h2>Full Event Management</h2>
+  <div class="rule"></div>
+  <div class="svc-body">
+    <div></div>
+    <p>One team. One plan. One show. Iris Agency handles full event management — from the first moodboard to the last guest leaving — with the mindset of a live production. Conferences, product launches, galas, and brand activations are built as complete experiences, where stage, screens, audio, décor, and content are all synced under a single timeline. Because our technical, décor, and content teams sit under the same roof, decisions are faster and last-minute changes are survivable. Your event runs on time, looks coherent in every direction, and leaves guests with the feeling that everything — from the lights to the last shot on the recap video — was intentional.</p>
+  </div>
+  <div class="timeline">
+    <div class="tstep"><div class="dot">1</div><div class="label">Concept</div></div>
+    <div class="tstep"><div class="dot">2</div><div class="label">Pre-Prod</div></div>
+    <div class="tstep"><div class="dot">3</div><div class="label">Showtime</div></div>
+    <div class="tstep"><div class="dot">4</div><div class="label">Recap</div></div>
+  </div>
+</section>
+<div class="pagebar">Iris Agency — Company Profile <span>Full Event Management • 09 / 13</span></div>
+
+<!-- PAGE 10 — OUR EQUIPMENT -->
+<section class="page ivory" id="equipment">
+  <img class="hero-wide bracket" src="images/crops/equipment.jpg" alt="Equipment set">
+  <span class="eyebrow">Our Equipment</span>
+  <p style="margin-top:14px;font-size:14px;line-height:1.8;max-width:900px;color:#5c584e;">Premium images demand serious hardware. Iris Agency invests in a full ecosystem of cameras, lenses, lighting, grip, and audio so that every production — from studio interview to large-scale event — has the right tools on the floor.</p>
+  <div class="equip-cols">
+    <div><h4>Cameras</h4><p>Our camera packages span cinema and broadcast bodies, built for both controlled studio work and fast-moving live coverage.</p></div>
+    <div><h4>Lenses</h4><p>…with fast primes and versatile zooms, selected to give every frame the right depth, speed, and character.</p></div>
+    <div><h4>Lighting</h4><p>Lighting kits range from LED panels and Fresnels to softboxes and specialty fixtures, combined with flags and diffusers to sculpt light exactly the way the story needs it.</p></div>
+    <div><h4>Grip</h4><p>…supported by stabilizers, sliders, dollies, and solid support for smooth, controlled movement on every set.</p></div>
+    <div><h4>Audio</h4><p>In studio, our cyclorama and green screen builds, podcast mics, wireless audio, and monitoring solutions lock the workflow, letting the crew move fast without compromising quality.</p></div>
+  </div>
+  <p class="closer">When you step onto an Iris set, you step into a space that is technically ready to perform.</p>
+</section>
+<div class="pagebar">Iris Agency — Company Profile <span>Our Equipment • 10 / 13</span></div>
+
+<!-- PAGE 11 — OUR STUDIO & LOCATIONS -->
+<section class="page ivory" id="facilities">
+  <div class="txt">
+    <span class="eyebrow">Facilities</span>
+    <h2 style="font-size:clamp(28px,4vw,40px);margin-top:10px;">Our Studio<br>&amp; Locations</h2>
+    <div class="rule"></div>
+    <p>Think of our studios as controlled worlds waiting to be switched on. Built for speed, repeatability, and creative experimentation, Iris Agency studios combine cyclorama, green screen, modular sets, and lighting infrastructure so you can move from one setup to the next without losing time. One day the space is a sleek talk show; the next, it's a lifestyle set or product lab — all within the same four walls.</p>
+    <p>When the story needs real streets, real cafés, or real offices, we step outside with the same level of planning. Our team scouts, secures, and preps locations so that power, access, sound, and logistics are locked before the first truck arrives, making on-location days feel as controlled as studio days — just with more atmosphere.</p>
+  </div>
+  <div class="fac-imgs">
+    <img class="tall bracket" src="images/crops/studioloc1.jpg" alt="Empty studio backdrop">
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <img class="short bracket" src="images/crops/studioloc2.jpg" alt="Studio portrait shoot">
+      <img class="short bracket" src="images/crops/studioloc3.jpg" alt="Studio product shoot">
+    </div>
+  </div>
+</section>
+<div class="pagebar">Iris Agency — Company Profile <span>Our Studio &amp; Locations • 11 / 13</span></div>
+
+<!-- PAGE 12 — OUR PROCESS -->
+<section class="page ivory" id="process">
+  <h2 style="font-size:clamp(28px,4vw,40px);">Our Process</h2>
+  <div>
+    <p>Every strong production needs a strong blueprint. At Iris Agency, every project runs through a clear, cinematic process designed to protect the idea and keep everyone aligned. We start with discovery — understanding your objectives, audience, and brand — then move into concepts, visual direction, and detailed planning where timelines, shot lists, floor plans, and moodboards start to lock in.</p>
+    <p>On production days, integrated crews across video, photography, décor, and events execute one shared plan, guided by a single point of contact. After the shoot or event, we move into post-production and review, with structured feedback rounds until picture, sound, and experience land exactly where they need to be. The result: fewer surprises, clearer communication, and work that feels crafted rather than assembled.</p>
+  </div>
+  <div class="timeline5">
+    <div class="tstep"><div class="dot">1</div><div class="label">Discover</div></div>
+    <div class="tstep"><div class="dot">2</div><div class="label">Design</div></div>
+    <div class="tstep"><div class="dot">3</div><div class="label">Produce</div></div>
+    <div class="tstep"><div class="dot">4</div><div class="label">Polish</div></div>
+    <div class="tstep"><div class="dot">5</div><div class="label">Deliver</div></div>
+  </div>
+</section>
+<div class="pagebar">Iris Agency — Company Profile <span>Our Process • 12 / 13</span></div>
+
+<!-- PAGE 13 — WHY IRIS AGENCY -->
+<section class="page dark" id="why">
+  <span class="eyebrow" style="display:block;text-align:center;">Why Iris Agency</span>
+  <h2 style="text-align:center;">Why Iris Agency</h2>
+  <p style="margin-left:auto;margin-right:auto;text-align:center;">Iris Agency is not just a supplier; it is a visual engine built to power your brand for the long run. By integrating videography, photography, décor manufacturing, studio facilities, and full event management, we remove the typical fragmentation that weakens ideas — giving you one team that owns the vision from the first pitch to the final export.</p>
+  <p style="margin-left:auto;margin-right:auto;text-align:center;">You work with people who think like filmmakers, build like craftsmen, and plan like producers, so every project is both beautiful and operationally tight. With serious equipment, ready studios, flexible locations, and a culture of delivering on time and on brief, Iris becomes the place you call when "good enough" is not an option and your brand needs to look like it belongs on a big screen.</p>
+  <div class="why-pills" style="justify-content:center;">
+    <span class="pill">Integrated Production</span>
+    <span class="pill">In-House Décor</span>
+    <span class="pill">Studio + Location Ready</span>
+    <span class="pill">Event Expertise</span>
+  </div>
+  <div class="clients-box bracket">
+    <div class="clients-grid">
+      <span>RV Hospitality</span>
+      <span>Al Hassan Raouf Diamonds</span>
+      <span>RO Development</span>
+      <span>Emtdad Developments</span>
+      <span>Orascom Construction</span>
+      <span>Golden Choice Investment</span>
+      <span>Sitio Restaurant &amp; Cafe</span>
+      <span>Horus Development</span>
+      <span>Avenue Advertising Agency</span>
+      <span>Golden Town Development</span>
+    </div>
+  </div>
+</section>
+<div class="pagebar">Iris Agency — Company Profile <span>Why Iris Agency • 13 / 13</span></div>
+
+<footer>IRIS AGENCY — EST. MMXCV</footer>
+
+</body>
+</html>
